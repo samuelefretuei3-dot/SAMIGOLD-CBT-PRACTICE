@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMIGOLD EDUCATIONAL HUB</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.primary{background:#1749b5;color:white;padding:13px 18px;border-radius:8px}
+.secondary{background:#e8eefb;color:#1749b5;padding:12px 18px;border-radius:8px}
+.danger{background:#d93636;color:white;padding:10px 15px;border-radius:8px}
+input,select{width:100%;padding:13px;border:1px solid #ccd4e2;border-radius:8px;margin:7px 0 15px;outline:none}
+input:focus,select:focus{border-color:#1749b5}
+label{font-size:14px;font-weight:bold}
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#071c49,#1761c5)}
+.auth-card{background:white;width:100%;max-width:430px;padding:28px;border-radius:15px;box-shadow:0 10px 35px #0003}
+.logo{text-align:center;color:#1749b5;font-size:25px;font-weight:bold;margin-bottom:8px}
+.subtitle{text-align:center;color:#777;margin-bottom:24px;font-size:14px}
+.auth-card h2{margin-bottom:18px}
+.auth-card button{width:100%;margin-top:5px}
+.auth-switch{text-align:center;margin-top:18px;font-size:14px}
+.auth-switch a{color:#1749b5;font-weight:bold;cursor:pointer}
+.error{color:#d93636;font-size:13px;margin-bottom:12px}
+.success{color:green;font-size:13px;margin-bottom:12px}
+.app{min-height:100vh;display:flex}
+.sidebar{width:245px;background:#102b60;color:white;padding:22px 15px;min-height:100vh;position:fixed;left:0;top:0;bottom:0;overflow-y:auto}
+.brand{font-size:20px;font-weight:bold;margin:8px 5px 30px}
+.nav-btn{display:block;width:100%;text-align:left;padding:13px;margin:5px 0;border-radius:8px;background:transparent;color:white}
+.nav-btn:hover,.nav-btn.active{background:#2454a0}
+.main{margin-left:245px;width:calc(100% - 245px);padding:22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:white;padding:15px 18px;border-radius:10px;margin-bottom:22px;gap:10px}
+.topbar h2{font-size:19px}
+.content-card{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px #00000008}
+.welcome{background:linear-gradient(120deg,#1749b5,#347ee7);color:white;padding:25px;border-radius:12px;margin-bottom:20px}
+.welcome h2{margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.stat{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px #00000008}
+.stat h3{font-size:25px;color:#1749b5;margin-top:10px}
+.subject{padding:20px;border:1px solid #e1e7f0;border-radius:10px}
+.subject h3{margin-bottom:10px;color:#1749b5}
+.subject p{font-size:14px;color:#666;margin-bottom:15px}
+.option{display:block;padding:12px;border:1px solid #dce2ed;border-radius:8px;margin:9px 0;cursor:pointer}
+.option:hover{background:#eef4ff}
+.option input{width:auto;margin:0 8px 0 0}
+.question{font-size:18px;font-weight:bold;margin:20px 0}
+.result{padding:18px;background:#e9f8ef;border-radius:10px;margin-top:15px}
+.profile-avatar{width:75px;height:75px;background:#1749b5;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;margin-bottom:15px}
+.menu-btn{display:none;background:#1749b5;color:white;padding:9px 12px;border-radius:6px}
+.activity-item{padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+@media(max-width:750px){
+.sidebar{transform:translateX(-100%);z-index:10;transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%;padding:12px}
+.menu-btn{display:block}
+.topbar{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTHENTICATION -->
+
+<section class="auth-screen" id="authScreen">
+<div class="auth-card">
+
+<div class="logo">SAMIGOLD</div>
+<div class="subtitle">EDUCATIONAL HUB</div>
+
+<div id="registerBox">
+<h2>Create Student Account</h2>
+
+<form id="registerForm">
+
+<label>Full Name</label>
+<input id="regName" type="text" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input id="regEmail" type="email" placeholder="Enter your email" required>
+
+<label>Phone Number</label>
+<input id="regPhone" type="tel" placeholder="Enter phone number" required>
+
+<label>School</label>
+<input id="regSchool" type="text" placeholder="Enter your school" required>
+
+<label>Class</label>
+<select id="regClass" required>
+<option value="">Select your class</option>
+<option>SS1</option>
+<option>SS2</option>
+<option>SS3</option>
+<option>Graduate</option>
+<option>Other</option>
+</select>
+
+<label>Password</label>
+<input id="regPassword" type="password" placeholder="Create password" minlength="6" required>
+
+<label>Confirm Password</label>
+<input id="regConfirm" type="password" placeholder="Confirm password" minlength="6" required>
+
+<div id="registerMessage" class="error"></div>
+
+<button class="primary" type="submit" id="registerButton">
+CREATE ACCOUNT
+</button>
+</form>
+
+<div class="auth-switch">
+Already have an account?
+<a id="showLogin">Login</a>
+</div>
+</div>
+
+
+<div id="loginBox" class="hidden">
+<h2>Student Login</h2>
+
+<form id="loginForm">
+
+<label>Email Address</label>
+<input id="loginEmail" type="email" required placeholder="Enter email">
+
+<label>Password</label>
+<input id="loginPassword" type="password" required placeholder="Enter password">
+
+<div id="loginMessage" class="error"></div>
+
+<button class="primary" type="submit">LOGIN</button>
+</form>
+
+<div class="auth-switch">
+Don't have an account?
+<a id="showRegister">Create Account</a>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- MAIN APPLICATION -->
+
+<div id="app" class="app hidden">
+
+<aside class="sidebar" id="sidebar">
+<div class="brand">SAMIGOLD HUB</div>
+
+<button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+<button class="nav-btn" data-page="learning">📚 Learning Centre</button>
+<button class="nav-btn" data-page="arena">📝 Champions Arena</button>
+<button class="nav-btn" data-page="classes">🎥 Live Classes</button>
+<button class="nav-btn" data-page="reading">👥 Team Reading</button>
+<button class="nav-btn" data-page="history">📊 Exam History</button>
+<button class="nav-btn" data-page="profile">👤 My Profile</button>
+
+<button class="nav-btn" id="logoutBtn">🚪 Logout</button>
+</aside>
+
+
+<main class="main">
+
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-btn" id="menuBtn">☰</button>
+<h2 id="pageTitle">Dashboard</h2>
+</div>
+<strong id="topUserName">Student</strong>
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+<div class="welcome">
+<h2>Welcome, <span id="welcomeName">Student</span>!</h2>
+<p>Welcome to SAMIGOLD EDUCATIONAL HUB. Keep learning and improving.</p>
+</div>
+
+<div class="grid">
+<div class="stat">
+<p>Completed Lessons</p>
+<h3 id="completedLessons">0</h3>
+</div>
+
+<div class="stat">
+<p>Examinations Taken</p>
+<h3 id="completedExams">0</h3>
+</div>
+
+<div class="stat">
+<p>Average Score</p>
+<h3 id="averageScore">0%</h3>
+</div>
+</div>
+
+<div class="content-card" style="margin-top:20px">
+<h3>Recent Activities</h3>
+<div id="recentActivity"></div>
+</div>
+
+</section>
+
+
+<!-- LEARNING CENTRE -->
+
+<section id="learning" class="page hidden">
+<div class="content-card">
+<h2>Learning Centre</h2>
+<p style="margin:10px 0 20px">Choose a subject and study its lesson.</p>
+<div class="grid" id="subjectGrid"></div>
+</div>
+
+<div id="lessonArea" class="content-card hidden"></div>
+</section>
+
+
+<!-- CHAMPIONS ARENA -->
+
+<section id="arena" class="page hidden">
+
+<div class="content-card" id="arenaSetup">
+<h2>Champions Arena CBT</h2>
+<p style="margin:10px 0">Test your knowledge with practice examinations.</p>
+
+<label>Select Subject</label>
+<select id="cbtSubject">
+<option>Biology</option>
+<option>Chemistry</option>
+<option>Mathematics</option>
+<option>English</option>
+<option>Physics</option>
+</select>
+
+<label>Number of Questions</label>
+<select id="cbtCount">
+<option value="5">5 Questions</option>
+</select>
+
+<button class="primary" id="startExamBtn">Start Examination</button>
+</div>
+
+<div class="content-card hidden" id="cbtArea">
+
+<div style="display:flex;justify-content:space-between">
+<strong id="questionNumber">Question 1</strong>
+<strong id="cbtTimer">Time: 05:00</strong>
+</div>
+
+<div class="question" id="questionText"></div>
+<div id="questionOptions"></div>
+
+<div style="display:flex;justify-content:space-between;margin-top:20px">
+<button class="secondary" id="previousQuestion">Previous</button>
+<button class="primary" id="nextQuestion">Next</button>
+</div>
+
+</div>
+
+<div id="cbtResult" class="content-card hidden">
+<h2>Examination Result</h2>
+<div class="result">
+<h2 id="resultPercentage">0%</h2>
+<p id="resultScore"></p>
+<p id="resultMessage"></p>
+</div>
+<button class="primary" id="restartExam" style="margin-top:15px">Take Another Examination</button>
+</div>
+
+</section>
+
+
+<!-- LIVE CLASSES -->
+
+<section id="classes" class="page hidden">
+<div class="content-card">
+<h2>SAMIGOLD LIVE CLASSES</h2>
+<p style="margin:12px 0">Access educational video lessons and learning resources.</p>
+
+<div class="grid">
+<div class="subject">
+<h3>Biology Classes</h3>
+<p>Watch Biology tutorials.</p>
+<button class="primary" onclick="openClass('Biology')">Open Classes</button>
+</div>
+
+<div class="subject">
+<h3>Chemistry Classes</h3>
+<p>Watch Chemistry tutorials.</p>
+<button class="primary" onclick="openClass('Chemistry')">Open Classes</button>
+</div>
+
+<div class="subject">
+<h3>Mathematics Classes</h3>
+<p>Watch Mathematics tutorials.</p>
+<button class="primary" onclick="openClass('Mathematics')">Open Classes</button>
+</div>
+
+<div class="subject">
+<h3>English Classes</h3>
+<p>Watch English tutorials.</p>
+<button class="primary" onclick="openClass('English')">Open Classes</button>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- TEAM READING -->
+
+<section id="reading" class="page hidden">
+<div class="content-card">
+<h2>Team Reading</h2>
+<p style="margin:12px 0">Create a personal study plan and track your reading activities.</p>
+
+<label>What are you studying?</label>
+<input id="readingSubject" placeholder="Enter subject or topic">
+
+<label>Study duration (minutes)</label>
+<input id="readingDuration" type="number" min="1" placeholder="Enter minutes">
+
+<button class="primary" id="saveReading">Save Study Activity</button>
+
+<div id="readingActivities" style="margin-top:20px"></div>
+</div>
+</section>
+
+
+<!-- EXAM HISTORY -->
+
+<section id="history" class="page hidden">
+<div class="content-card">
+<h2>Examination History</h2>
+<div id="examHistory" style="margin-top:15px"></div>
+</div>
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="page hidden">
+<div class="content-card">
+
+<h2>My Student Profile</h2>
+
+<div class="profile-avatar" id="profileAvatar">S</div>
+
+<form id="profileForm">
+
+<label>Full Name</label>
+<input id="profileName" required>
+
+<label>Email Address</label>
+<input id="profileEmail" type="email" disabled>
+
+<label>Phone Number</label>
+<input id="profilePhone" required>
+
+<label>School</label>
+<input id="profileSchool" required>
+
+<label>Class</label>
+<input id="profileClass" required>
+
+<button class="primary" type="submit">Save Profile</button>
+</form>
+
+</div>
+</section>
+
+</main>
+</div>
+
+
+<script>
+"use strict";
+
+/* STORAGE */
+
+const KEY = {
+users:"samigold_users_v2",
+session:"samigold_session_v2",
+results:"samigold_results_v2",
+activities:"samigold_activities_v2",
+progress:"samigold_progress_v2",
+reading:"samigold_reading_v2"
+};
+
+const $ = id => document.getElementById(id);
+
+function read(key, fallback=[]){
+try{
+return JSON.parse(localStorage.getItem(key)) || fallback;
+}catch(error){
+return fallback;
+}
+}
+
+function write(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
+
+let currentUser=null;
+let examQuestions=[];
+let answers={};
+let currentQuestion=0;
+let timer=null;
+let secondsLeft=300;
+
+
+/* AUTHENTICATION SCREEN */
+
+function showLogin(){
+$("registerBox").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+$("registerMessage").textContent="";
+}
+
+function showRegister(){
+$("loginBox").classList.add("hidden");
+$("registerBox").classList.remove("hidden");
+$("loginMessage").textContent="";
+}
+
+$("showLogin").addEventListener("click",showLogin);
+$("showRegister").addEventListener("click",showRegister);
+
+
+/* REGISTRATION - CORRECTED */
+
+$("registerForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const button=$("registerButton");
+const message=$("registerMessage");
+
+message.textContent="";
+message.className="error";
+
+const name=$("regName").value.trim();
+const email=$("regEmail").value.trim().toLowerCase();
+const phone=$("regPhone").value.trim();
+const school=$("regSchool").value.trim();
+const studentClass=$("regClass").value;
+const password=$("regPassword").value;
+const confirm=$("regConfirm").value;
+
+if(!name || !email || !phone || !school || !studentClass || !password){
+message.textContent="Please complete all the required fields.";
+return;
+}
+
+if(password.length<6){
+message.textContent="Password must contain at least 6 characters.";
+return;
+}
+
+if(password!==confirm){
+message.textContent="Your passwords do not match.";
+return;
+}
+
+button.disabled=true;
+button.textContent="Creating account...";
+
+try{
+
+const users=read(KEY.users,[]);
+
+const existing=users.find(user=>user.email===email);
+
+if(existing){
+message.textContent="This email already has an account. Please login.";
+button.disabled=false;
+button.textContent="CREATE ACCOUNT";
+return;
+}
+
+const user={
+id:"student_"+Date.now(),
+name,
+email,
+phone,
+school,
+studentClass,
+password,
+createdAt:new Date().toISOString()
+};
+
+users.push(user);
+write(KEY.users,users);
+
+/* SAVE LOGIN SESSION */
+
+currentUser=user;
+localStorage.setItem(KEY.session,user.id);
+
+/* CLEAR FORM */
+
+$("registerForm").reset();
+
+/* OPEN DASHBOARD AUTOMATICALLY */
+
+showApp();
+
+alert("Account created successfully! Welcome to SAMIGOLD EDUCATIONAL HUB.");
+
+}catch(error){
+
+console.error(error);
+message.textContent="Unable to create account. Please try again.";
+
+}finally{
+
+button.disabled=false;
+button.textContent="CREATE ACCOUNT";
+
+}
+
+});
+
+
+/* LOGIN */
+
+$("loginForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const email=$("loginEmail").value.trim().toLowerCase();
+const password=$("loginPassword").value;
+
+const users=read(KEY.users,[]);
+
+const user=users.find(item=>
+item.email===email && item.password===password
+);
+
+if(!user){
+$("loginMessage").textContent="Incorrect email or password.";
+return;
+}
+
+currentUser=user;
+localStorage.setItem(KEY.session,user.id);
+
+$("loginForm").reset();
+
+showApp();
+
+});
+
+
+/* OPEN APPLICATION */
+
+function showApp(){
+
+if(!currentUser)return;
+
+$("authScreen").classList.add("hidden");
+$("app").classList.remove("hidden");
+
+$("topUserName").textContent=currentUser.name;
+$("welcomeName").textContent=currentUser.name;
+
+updateProfile();
+renderDashboard();
+renderSubjects();
+renderHistory();
+renderReading();
+
+showPage("dashboard");
+
+}
+
+
+/* RESTORE SESSION */
+
+function restoreSession(){
+
+const session=localStorage.getItem(KEY.session);
+
+if(!session)return;
+
+const users=read(KEY.users,[]);
+const user=users.find(item=>item.id===session);
+
+if(user){
+currentUser=user;
+showApp();
+}else{
+localStorage.removeItem(KEY.session);
+}
+
+}
+
+restoreSession();
+
+
+/* NAVIGATION */
+
+function showPage(page){
+
+document.querySelectorAll(".page").forEach(section=>{
+section.classList.add("hidden");
+});
+
+$(page).classList.remove("hidden");
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===page);
+});
+
+$("pageTitle").textContent=
+page==="dashboard"?"Dashboard":
+page==="learning"?"Learning Centre":
+page==="arena"?"Champions Arena":
+page==="classes"?"Live Classes":
+page==="reading"?"Team Reading":
+page==="history"?"Examination History":
+"My Profile";
+
+$("sidebar").classList.remove("open");
+
+}
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(button=>{
+button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+$("menuBtn").addEventListener("click",()=>{
+$("sidebar").classList.toggle("open");
+});
+
+
+/* PROFILE */
+
+function updateProfile(){
+
+if(!currentUser)return;
+
+$("profileName").value=currentUser.name;
+$("profileEmail").value=currentUser.email;
+$("profilePhone").value=currentUser.phone||"";
+$("profileSchool").value=currentUser.school||"";
+$("profileClass").value=currentUser.studentClass||"";
+$("profileAvatar").textContent=currentUser.name.charAt(0).toUpperCase();
+
+}
+
+$("profileForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+currentUser.name=$("profileName").value.trim();
+currentUser.phone=$("profilePhone").value.trim();
+currentUser.school=$("profileSchool").value.trim();
+currentUser.studentClass=$("profileClass").value.trim();
+
+const users=read(KEY.users,[]);
+const index=users.findIndex(user=>user.id===currentUser.id);
+
+if(index!==-1){
+users[index]=currentUser;
+write(KEY.users,users);
+}
+
+$("topUserName").textContent=currentUser.name;
+$("welcomeName").textContent=currentUser.name;
+
+updateProfile();
+
+alert("Your profile has been updated successfully.");
+
+});
+
+
+/* LEARNING CENTRE */
+
+const lessons={
+
+Biology:[
+["Introduction to Biology","Biology is the scientific study of living organisms and their interactions with the environment."],
+["Cell Biology","The cell is the basic structural and functional unit of life. Organisms may be unicellular or multicellular."],
+["Photosynthesis","Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to produce glucose and oxygen."]
+],
+
+Chemistry:[
+["Introduction to Chemistry","Chemistry is the scientific study of matter, its composition, properties and changes."],
+["Atoms and Elements","An atom is the smallest unit of an element that retains the chemical properties of that element."],
+["Chemical Reactions","Chemical reactions involve the transformation of reactants into new substances called products."]
+],
+
+Mathematics:[
+["Introduction to Algebra","Algebra uses letters and symbols to represent numbers and quantities."],
+["Fractions","A fraction represents part of a whole and consists of a numerator and denominator."],
+["Linear Equations","A linear equation is an equation in which the highest power of the variable is one."]
+],
+
+English:[
+["Parts of Speech","Parts of speech include nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections."],
+["Nouns","A noun is a word used to identify a person, place, thing or idea."],
+["Verbs","A verb expresses an action, occurrence or state of being."]
+],
+
+Physics:[
+["Introduction to Physics","Physics studies matter, energy, motion and the forces that govern the natural world."],
+["Motion","Motion is the change in position of an object over time."],
+["Force","Force is a push or pull that can change the motion or shape of an object."]
+]
+
+};
+
+function renderSubjects(){
+
+$("subjectGrid").innerHTML="";
+
+Object.keys(lessons).forEach(subject=>{
+
+const card=document.createElement("div");
+card.className="subject";
+
+card.innerHTML=`
+<h3>${subject}</h3>
+<p>${lessons[subject].length} available lessons</p>
+<button class="primary">Study Subject</button>
+`;
+
+card.querySelector("button").addEventListener("click",()=>{
+openLesson(subject);
+});
+
+$("subjectGrid").appendChild(card);
+
+});
+
+}
+
+function openLesson(subject){
+
+const area=$("lessonArea");
+area.classList.remove("hidden");
+
+area.innerHTML=`<h2>${subject} Lessons</h2>`;
+
+lessons[subject].forEach((lesson,index)=>{
+
+const div=document.createElement("div");
+div.className="subject";
+div.style.marginTop="12px";
+
+div.innerHTML=`
+<h3>${index+1}. ${lesson[0]}</h3>
+<p style="margin:12px 0">${lesson[1]}</p>
+<button class="primary">Mark as Completed</button>
+`;
+
+div.querySelector("button").addEventListener("click",()=>{
+
+const progress=read(KEY.progress,[]);
+const item=currentUser.id+"_"+subject+"_"+index;
+
+if(!progress.includes(item
