@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMIGOLD EDUCATIONAL HUB</title>
+
+<style>
+:root {
+  --black:#0b0b0b;
+  --dark:#151515;
+  --card:#1d1d1d;
+  --gold:#b8860b;
+  --gold2:#d4af37;
+  --lightgold:#f1d78a;
+  --white:#fff;
+  --grey:#aaa;
+  --green:#10b981;
+  --red:#ef4444;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  min-height:100vh;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:none;
+}
+
+.hidden {display:none!important;}
+
+.gold {
+  color:var(--gold2);
+}
+
+.btn {
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#111;
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 5px 20px #d4af3750;
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--gold2);
+  border:1px solid var(--gold);
+  padding:11px 18px;
+  border-radius:9px;
+}
+
+input {
+  width:100%;
+  padding:13px;
+  margin:8px 0 15px;
+  background:#101010;
+  border:1px solid #444;
+  color:white;
+  border-radius:8px;
+  outline:none;
+}
+
+input:focus {
+  border-color:var(--gold2);
+}
+
+.auth {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+  radial-gradient(circle at top right,#5b410c50,transparent 40%),
+  var(--black);
+}
+
+.auth-box {
+  width:100%;
+  max-width:430px;
+  background:var(--dark);
+  padding:30px;
+  border:1px solid #72550d;
+  border-radius:18px;
+  box-shadow:0 15px 50px #000;
+  animation:appear .5s ease;
+}
+
+.logo {
+  text-align:center;
+  color:var(--gold2);
+  font-size:25px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.subtitle {
+  color:var(--grey);
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.auth-box h2 {
+  margin-bottom:15px;
+}
+
+.auth-box button {
+  width:100%;
+  margin-top:8px;
+}
+
+.switch {
+  text-align:center;
+  color:var(--grey);
+  margin-top:18px;
+}
+
+.switch span {
+  color:var(--gold2);
+  cursor:pointer;
+}
+
+#app {
+  display:none;
+}
+
+header {
+  height:65px;
+  background:#111;
+  border-bottom:1px solid #4b390c;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  color:var(--gold2);
+  font-size:18px;
+  font-weight:bold;
+}
+
+.menu-btn {
+  background:none;
+  color:var(--gold2);
+  font-size:25px;
+}
+
+.layout {
+  display:flex;
+  min-height:calc(100vh - 65px);
+}
+
+.sidebar {
+  width:230px;
+  background:#111;
+  border-right:1px solid #333;
+  padding:20px 12px;
+  flex-shrink:0;
+}
+
+.nav {
+  width:100%;
+  display:block;
+  padding:14px;
+  margin-bottom:7px;
+  text-align:left;
+  color:#ccc;
+  background:transparent;
+  border-radius:8px;
+  transition:.2s;
+}
+
+.nav:hover,.nav.active {
+  color:var(--gold2);
+  background:#3b2c0b;
+}
+
+main {
+  flex:1;
+  padding:25px;
+  min-width:0;
+}
+
+.page {
+  animation:appear .35s ease;
+}
+
+.page-title {
+  font-size:25px;
+  margin-bottom:8px;
+}
+
+.muted {
+  color:var(--grey);
+  line-height:1.6;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:17px;
+  margin-top:22px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid #34302a;
+  border-radius:13px;
+  padding:20px;
+  transition:.3s;
+}
+
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+
+.card h3 {
+  color:var(--lightgold);
+  margin-bottom:10px;
+}
+
+.card p {
+  color:var(--grey);
+  font-size:14px;
+  line-height:1.5;
+}
+
+.card .btn {
+  margin-top:15px;
+}
+
+.stat {
+  font-size:30px;
+  color:var(--gold2);
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.progress {
+  height:8px;
+  background:#333;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--lightgold));
+}
+
+.list-item {
+  background:var(--card);
+  border:1px solid #333;
+  border-radius:10px;
+  padding:16px;
+  margin:10px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.badge {
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#343434;
+  color:#ddd;
+}
+
+.completed {
+  background:#123c2d;
+  color:#4ade80;
+}
+
+.lesson {
+  background:var(--card);
+  padding:22px;
+  border-radius:12px;
+  border:1px solid #383020;
+  line-height:1.8;
+  margin:20px 0;
+}
+
+.lesson h3 {
+  color:var(--lightgold);
+  margin:18px 0 8px;
+}
+
+.lesson ul {
+  padding-left:22px;
+}
+
+.lesson li {
+  margin:7px 0;
+}
+
+.question {
+  background:var(--card);
+  border:1px solid #383020;
+  border-radius:12px;
+  padding:20px;
+  margin:15px 0;
+}
+
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px;
+  margin:9px 0;
+  background:#292929;
+  border:1px solid #444;
+  border-radius:8px;
+  color:white;
+}
+
+.option.selected {
+  border-color:var(--gold2);
+  background:#49380d;
+}
+
+.timer {
+  color:var(--lightgold);
+  font-size:20px;
+  font-weight:bold;
+}
+
+.result-box {
+  text-align:center;
+  padding:35px 15px;
+  background:var(--card);
+  border:1px solid var(--gold);
+  border-radius:15px;
+  margin:20px 0;
+}
+
+.result-score {
+  font-size:55px;
+  font-weight:bold;
+  color:var(--gold2);
+  margin:15px;
+}
+
+.congratulations {
+  color:#f7d75c;
+  font-size:24px;
+  margin:15px 0;
+  animation:pulse 1.5s infinite;
+}
+
+.review {
+  background:var(--card);
+  padding:16px;
+  border-radius:10px;
+  margin:12px 0;
+  line-height:1.6;
+}
+
+.correct {color:#4ade80;}
+.wrong {color:#ff7777;}
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#2d250f;
+  border:1px solid var(--gold2);
+  padding:14px 20px;
+  border-radius:9px;
+  z-index:100;
+  animation:appear .3s;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse {
+  50% {transform:scale(1.05);}
+}
+
+@media(max-width:750px) {
+  .sidebar {
+    position:fixed;
+    left:-250px;
+    top:65px;
+    bottom:0;
+    z-index:20;
+    transition:.3s;
+    overflow:auto;
+  }
+
+  .sidebar.open {left:0;}
+
+  main {padding:17px;}
+
+  .page-title {font-size:21px;}
+
+  .list-item {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTHENTICATION -->
+
+<section class="auth" id="authScreen">
+  <div class="auth-box">
+
+    <div class="logo">✦ SAMIGOLD ✦</div>
+    <p class="subtitle">EDUCATIONAL HUB</p>
+
+    <div id="registerBox">
+      <h2>Create Student Account</h2>
+
+      <form id="registerForm">
+        <label>Full Name</label>
+        <input id="regName" required placeholder="Enter your full name">
+
+        <label>Email Address</label>
+        <input id="regEmail" type="email" required placeholder="Enter email">
+
+        <label>Phone Number</label>
+        <input id="regPhone" required placeholder="Phone number">
+
+        <label>School</label>
+        <input id="regSchool" required placeholder="School name">
+
+        <label>Class</label>
+        <input id="regClass" required placeholder="Your class">
+
+        <label>Password</label>
+        <input id="regPassword" type="password" required minlength="6">
+
+        <label>Confirm Password</label>
+        <input id="regConfirm" type="password" required minlength="6">
+
+        <button class="btn" type="submit">CREATE ACCOUNT</button>
+      </form>
+
+      <p class="switch">
+        Already registered?
+        <span onclick="showLogin()">Login</span>
+      </p>
+    </div>
+
+    <div id="loginBox" class="hidden">
+      <h2>Student Login</h2>
+
+      <form id="loginForm">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email" required>
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" required>
+
+        <button class="btn" type="submit">LOGIN</button>
+      </form>
+
+      <p class="switch">
+        Don't have an account?
+        <span onclick="showRegister()">Register</span>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+
+<div id="app">
+
+<header>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="brand">✦ SAMIGOLD HUB</div>
+  <button class="btn-outline" onclick="logout()">Logout</button>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <button class="nav active" onclick="showPage('dashboard',this)">⌂ Dashboard</button>
+  <button class="nav" onclick="showPage('subjects',this)">▤ Learning Centre</button>
+  <button class="nav" onclick="showPage('arena',this)">◈ Champions Arena</button>
+  <button class="nav" onclick="showPage('classes',this)">▣ Live Classes</button>
+  <button class="nav" onclick="showPage('reading',this)">▤ Team Reading</button>
+  <button class="nav" onclick="showPage('history',this)">◷ Exam History</button>
+  <button class="nav" onclick="showPage('profile',this)">♙ My Profile</button>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page">
+  <h1 class="page-title">Welcome, <span class="gold" id="welcomeName">Student</span> 👋</h1>
+  <p class="muted">Welcome to your personal learning dashboard.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Available Subjects</h3>
+      <div class="stat">21</div>
+      <p>Educational subjects available.</p>
+    </div>
+
+    <div class="card">
+      <h3>Topics Completed</h3>
+      <div class="stat" id="completedCount">0</div>
+      <p>Your completed learning topics.</p>
+    </div>
+
+    <div class="card">
+      <h3>Examinations</h3>
+      <div class="stat" id="examCount">0</div>
+      <p>Examinations attempted.</p>
+    </div>
+
+    <div class="card">
+      <h3>Average Score</h3>
+      <div class="stat" id="averageScore">0%</div>
+      <p>Your examination performance.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:25px">
+    <h3>Continue Learning</h3>
+    <p>Choose a subject and continue from where you stopped.</p>
+    <button class="btn" onclick="showPage('subjects')">Explore Subjects</button>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Your Learning Progress</h3>
+    <div class="progress"><div id="overallProgress" style="width:0%"></div></div>
+    <p id="progressText" class="muted">0% completed</p>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+
+<section id="subjects" class="page hidden">
+  <h1 class="page-title">Learning Centre</h1>
+  <p class="muted">Select a subject to explore its topics and lessons.</p>
+
+  <input id="subjectSearch" placeholder="Search subjects..." oninput="renderSubjects()">
+
+  <div class="grid" id="subjectGrid"></div>
+</section>
+
+<!-- TOPICS -->
+
+<section id="topics" class="page hidden">
+  <button class="btn-outline" onclick="showPage('subjects')">← Subjects</button>
+  <h1 class="page-title" id="subjectTitle" style="margin-top:20px"></h1>
+  <p class="muted">Choose the topic you want to study.</p>
+  <div id="topicList"></div>
+</section>
+
+<!-- LESSON -->
+
+<section id="lessonPage" class="page hidden">
+  <button class="btn-outline" onclick="showPage('topics')">← Back to Topics</button>
+
+  <h1 class="page-title" id="lessonTitle" style="margin-top:20px"></h1>
+
+  <div class="lesson" id="lessonContent"></div>
+
+  <button class="btn" onclick="completeTopic()">Mark Topic as Completed</button>
+  <button class="btn-outline" onclick="startExam()">Take 50-Question Examination</button>
+</section>
+
+<!-- EXAMINATION -->
+
+<section id="examPage" class="page hidden">
+  <h1 class="page-title">Topic Examination</h1>
+
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0">
+    <span id="examTopic" class="gold"></span>
+    <span class="timer" id="timer">50:00</span>
+  </div>
+
+  <div class="progress"><div id="examProgress" style="width:0%"></div></div>
+
+  <div id="examQuestions"></div>
+
+  <button class="btn" onclick="submitExam()">Submit Examination</button>
+</section>
+
+<!-- RESULTS -->
+
+<section id="resultPage" class="page hidden">
+  <h1 class="page-title">Examination Result</h1>
+  <div id="resultContent"></div>
+</section>
+
+<!-- ARENA -->
+
+<section id="arena" class="page hidden">
+  <h1 class="page-title">Champions Arena</h1>
+  <p class="muted">Challenge yourself with your topic examinations.</p>
+  <div class="card" style="margin-top:20px">
+    <h3>Become a Champion</h3>
+    <p>Study your subjects, complete topics and take examinations to improve your performance.</p>
+    <button class="btn" onclick="showPage('subjects')">Start Learning</button>
+  </div>
+</section>
+
+<!-- CLASSES -->
+
+<section id="classes" class="page hidden">
+  <h1 class="page-title">SAMIGOLD Live Classes</h1>
+  <p class="muted">Explore educational video lessons.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Mathematics</h3>
+      <p>Explore mathematics video lessons.</p>
+      <button class="btn" onclick="openVideo('Mathematics')">Watch Lessons</button>
+    </div>
+
+    <div class="card">
+      <h3>English Language</h3>
+      <p>Improve your English language skills.</p>
+      <button class="btn" onclick="openVideo('English Language')">Watch Lessons</button>
+    </div>
+
+    <div class="card">
+      <h3>Science</h3>
+      <p>Explore science lessons.</p>
+      <button class="btn" onclick="openVideo('Science')">Watch Lessons</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM READING -->
+
+<section id="reading" class="page hidden">
+  <h1 class="page-title">Team Reading</h1>
+  <p class="muted">Record your reading activities.</p>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Reading Activity</h3>
+    <input id="bookName" placeholder="Book or material name">
+    <input id="readingMinutes" type="number" placeholder="Minutes spent reading">
+    <button class="btn" onclick="saveReading()">Save Reading Activity</button>
+  </div>
+
+  <div id="readingHistory"></div>
+</section>
+
+<!-- HISTORY -->
+
+<section id="history" class="page hidden">
+  <h1 class="page-title">Examination History</h1>
+  <div id="historyList"></div>
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="page hidden">
+  <h1 class="page-title">My Student Profile</h1>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Personal Information</h3>
+    <div id="profileInfo"></div>
+    <button class="btn" onclick="editProfile()">Edit Profile</button>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+
+/* ==================================
+   SUBJECTS AND TOPICS
+================================== */
+
+const subjects = {
+
+"Mathematics":[
+"Number Systems","Fractions","Decimals","Percentages",
+"Ratio and Proportion","Algebra","Linear Equations",
+"Quadratic Equations","Indices","Logarithms",
+"Sets","Geometry","Mensuration","Trigonometry",
+"Statistics","Probability","Sequences and Series",
+"Coordinate Geometry","Matrices","Functions"
+],
+
+"English Language":[
+"Parts of Speech","Nouns","Pronouns","Verbs",
+"Adjectives","Adverbs","Tenses","Concord",
+"Sentence Construction","Punctuation","Vocabulary",
+"Synonyms and Antonyms","Comprehension",
+"Summary Writing","Essay Writing","Letter Writing",
+"Speech Work","Phonetics","Figures of Speech",
+"Oral English"
+],
+
+"Biology":[
+"Characteristics of Living Things","Cell Structure",
+"Cell Division","Classification of Organisms",
+"Nutrition","Photosynthesis","Respiration",
+"Transport Systems","Excretion","Reproduction",
+"Growth and Development","Genetics","Evolution",
+"Ecology","Food Chains","Human Digestive System",
+"Circulatory System","Nervous System",
+"Reproductive System","Microorganisms"
+],
+
+"Chemistry":[
+"Introduction to Chemistry","States of Matter",
+"Atomic Structure","Elements and Compounds",
+"Periodic Table","Chemical Bonding","Chemical Reactions",
+"Chemical Equations","Acids and Bases","Salts",
+"Oxidation and Reduction","Electrolysis",
+"Gas Laws","Mole Concept","Stoichiometry",
+"Organic Chemistry","Hydrocarbons","Metals",
+"Non-metals","Chemical Equilibrium"
+],
+
+"Physics":[
+"Measurement","Motion","Speed and Velocity",
+"Acceleration","Force","Newton's Laws",
+"Work and Energy","Power","Gravitation",
+"Pressure","Heat","Temperature","Waves",
+"Sound","Light","Reflection","Refraction",
+"Electricity","Magnetism","Electromagnetism"
+],
+
+"Computer Studies":[
+"Introduction to Computers","Computer Hardware",
+"Computer Software","Input Devices","Output Devices",
+"Storage Devices","Operating Systems","Computer Networks",
+"Internet","Web Development","Programming",
+"Algorithms","Flowcharts","Database Systems",
+"Cybersecurity","Computer Ethics","Data Processing",
+"Information Technology","Artificial Intelligence",
+"Computer Maintenance"
+],
+
+"Further Mathematics":[
+"Advanced Algebra","Functions","Polynomials",
+"Binomial Theorem","Complex Numbers","Matrices",
+"Determinants","Differentiation","Integration",
+"Limits","Vectors","Sequences and Series",
+"Permutations","Combinations","Probability",
+"Advanced Trigonometry","Coordinate Geometry",
+"Statistics","Mechanics","Differential Equations"
+],
+
+"Economics":[
+"Introduction to Economics","Basic Economic Problems",
+"Demand","Supply","Price Determination",
+"Elasticity","Production","Division of Labour",
+"Factors of Production","Market Structures",
+"Money","Banking","Inflation","Unemployment",
+"National Income","Economic Growth","Taxation",
+"International Trade","Population","Development"
+],
+
+"Government":[
+"Meaning of Government","Forms of Government",
+"Constitution","Democracy","Political Parties",
+"Pressure Groups","Electoral Systems","Citizenship",
+"Rule of Law","Separation of Powers",
+"Political Socialisation","Public Administration",
+"Local Government","Federalism","Nationalism",
+"Colonial Administration","Military Rule",
+"International Organisations","Human Rights",
+"Foreign Policy"
+],
+
+"Literature in English":[
+"Meaning of Literature","Genres of Literature",
+"Prose","Poetry","Drama","Plot","Setting",
+"Characterisation","Theme","Style","Diction",
+"Figures of Speech","Tragedy","Comedy",
+"Literary Appreciation","Narrative Techniques",
+"Conflict","Symbolism","Irony","Literary Devices"
+],
+
+"Geography":[
+"Earth and the Solar System","Latitude and Longitude",
+"Map Reading","Scale and Distance","Weather",
+"Climate","Atmosphere","Rocks","Weathering",
+"Erosion","Rivers","Relief","Vegetation",
+"Population","Settlement","Agriculture",
+"Transportation","Industries","Environmental Problems",
+"Natural Resources"
+],
+
+"Agricultural Science":[
+"Meaning of Agriculture","Types of Agriculture",
+"Crop Production","Soil Formation","Soil Types",
+"Soil Fertility","Farm Tools","Farm Machinery",
+"Plant Nutrition","Crop Diseases","Pest Control",
+"Animal Production","Animal Nutrition",
+"Animal Diseases","Livestock Management",
+"Fishery","Forestry","Agricultural Economics",
+"Farm Records","Agricultural Extension"
+],
+
+"Commerce":[
+"Introduction to Commerce","Trade","Home Trade",
+"Foreign Trade","Retail Trade","Wholesale Trade",
+"Business Organisations","Insurance","Banking",
+"Transportation","Communication","Advertising",
+"Warehousing","Consumer Protection",
+"Entrepreneurship","E-commerce","Marketing",
+"Documents of Trade","Business Finance",
+"International Business"
+],
+
+"Accounting":[
+"Introduction to Accounting","Accounting Concepts",
+"Accounting Principles","Source Documents",
+"Books of Original Entry","Ledger Accounts",
+"Trial Balance","Cash Book","Bank Reconciliation",
+"Final Accounts","Trading Account","Profit and Loss",
+"Balance Sheet","Depreciation","Stock Valuation",
+"Partnership Accounts","Company Accounts",
+"Control Accounts","Manufacturing Accounts",
+"Accounting Errors"
+],
+
+"Civic Education":[
+"Values","Citizenship","Human Rights",
+"Responsibilities of Citizens","Democracy",
+"Rule of Law","National Symbols","National Identity",
+"Constitution","Good Governance","Corruption",
+"Leadership","Community Development","Elections",
+"Political Participation","Drug Abuse",
+"Human Trafficking","Cultism","Peaceful Coexistence",
+"Environmental Responsibility"
+],
+
+"Christian Religious Studies":[
+"Creation","The Call of Abraham","Moses and the Exodus",
+"The Ten Commandments","The Prophets",
+"King David","King Solomon","The Birth of Jesus",
+"The Ministry of Jesus","The Teachings of Jesus",
+"Miracles of Jesus","Parab
