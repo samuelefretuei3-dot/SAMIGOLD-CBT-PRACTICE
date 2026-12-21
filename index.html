@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SAMIGOLD EDUCATIONAL HUB</title>
+
+<style>
+:root {
+  --navy:#101827;
+  --navy2:#1b2b45;
+  --gold:#e8b849;
+  --gold2:#c99425;
+  --bg:#f3f5f9;
+  --white:#fff;
+  --text:#202b3c;
+  --muted:#788397;
+  --border:#e5e9f0;
+  --green:#159b70;
+  --red:#d94b4b;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+}
+
+.hidden {
+  display:none!important;
+}
+
+/* AUTHENTICATION */
+
+#authScreen {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:linear-gradient(135deg,#101827,#304b70);
+}
+
+.auth-card {
+  background:white;
+  width:100%;
+  max-width:450px;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 15px 45px #0003;
+}
+
+.brand {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.brand h1 {
+  font-size:25px;
+  color:var(--navy);
+}
+
+.brand span {
+  color:var(--gold2);
+}
+
+.brand p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.auth-card h2 {
+  margin-bottom:5px;
+}
+
+.auth-card>p {
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.field {
+  margin-bottom:14px;
+}
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+
+.field input,
+.field select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  outline:none;
+  background:white;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color:var(--gold2);
+}
+
+.primary {
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.primary:hover {
+  background:var(--gold2);
+  color:white;
+}
+
+.secondary {
+  background:#e9edf4;
+  color:var(--navy);
+  padding:11px 16px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.full {
+  width:100%;
+}
+
+.switch {
+  text-align:center;
+  margin-top:17px;
+  font-size:14px;
+}
+
+.switch button {
+  background:none;
+  color:var(--gold2);
+  font-weight:bold;
+}
+
+/* APPLICATION */
+
+#app {
+  display:none;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:250px;
+  background:var(--navy);
+  color:white;
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  overflow-y:auto;
+  padding:22px 15px;
+  z-index:100;
+  transition:.3s;
+}
+
+.sidebar-brand {
+  padding:10px;
+  margin-bottom:25px;
+}
+
+.sidebar-brand h2 {
+  color:var(--gold);
+  font-size:21px;
+}
+
+.sidebar-brand p {
+  color:#b9c5d5;
+  font-size:12px;
+}
+
+.nav-title {
+  color:#8492a8;
+  font-size:11px;
+  padding:12px;
+  letter-spacing:1px;
+}
+
+.nav-link {
+  width:100%;
+  display:block;
+  text-align:left;
+  padding:12px;
+  border-radius:8px;
+  background:none;
+  color:#c9d1dd;
+  margin-bottom:5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:bold;
+}
+
+.logout {
+  background:#2b3a52;
+  color:white;
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  margin-top:25px;
+}
+
+.main {
+  margin-left:250px;
+  min-height:100vh;
+}
+
+.topbar {
+  background:white;
+  padding:14px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid var(--border);
+}
+
+.topbar h2 {
+  font-size:19px;
+}
+
+.top-user {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:bold;
+}
+
+.avatar {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:var(--gold);
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+}
+
+.menu-btn {
+  display:none;
+  background:var(--navy);
+  color:white;
+  padding:8px 12px;
+  border-radius:6px;
+}
+
+.content {
+  padding:25px;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
+/* DASHBOARD */
+
+.welcome {
+  background:linear-gradient(120deg,#17243a,#304b70);
+  color:white;
+  border-radius:15px;
+  padding:30px;
+  margin-bottom:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.welcome h1 {
+  font-size:27px;
+  margin-bottom:5px;
+}
+
+.welcome p {
+  color:#d4dce8;
+}
+
+.welcome-icon {
+  font-size:55px;
+  color:var(--gold);
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.stat {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+
+.stat p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stat h2 {
+  font-size:27px;
+  color:var(--navy);
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px;
+}
+
+.card h2 {
+  font-size:19px;
+  margin-bottom:15px;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.feature {
+  background:white;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-align:left;
+}
+
+.feature:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.feature .icon {
+  font-size:30px;
+}
+
+.feature h3 {
+  margin:8px 0 4px;
+  color:var(--navy);
+}
+
+.feature p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* LEARNING */
+
+.subject-grid,
+.group-grid,
+.class-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.subject-card,
+.group-card,
+.class-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+
+.subject-card h3,
+.group-card h3,
+.class-card h3 {
+  color:var(--navy);
+  margin-bottom:6px;
+}
+
+.subject-card p,
+.group-card p,
+.class-card p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:12px;
+}
+
+.subject-card button {
+  margin-top:10px;
+}
+
+.lesson-item {
+  width:100%;
+  background:#f7f8fb;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:8px;
+  margin-bottom:10px;
+  text-align:left;
+}
+
+.lesson-item:hover {
+  border-color:var(--gold);
+}
+
+.lesson-content {
+  line-height:1.9;
+  margin:15px 0;
+}
+
+.lesson-content li {
+  margin-left:20px;
+}
+
+/* CBT */
+
+.exam-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#f5f7fa;
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:8px;
+  margin:10px 0;
+}
+
+.exam-option.selected {
+  border:2px solid var(--gold2);
+  background:#fff6dc;
+}
+
+.exam-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.timer {
+  background:#fff1d5;
+  color:#946200;
+  padding:7px 13px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+.exam-controls {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:20px;
+}
+
+.result {
+  text-align:center;
+  padding:30px;
+}
+
+.result h1 {
+  color:var(--green);
+  font-size:45px;
+}
+
+.history-item,
+.activity-item {
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+
+.history-item small,
+.activity-item small {
+  display:block;
+  color:var(--muted);
+}
+
+/* PROFILE */
+
+.profile-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.profile-header {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.profile-avatar {
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* TOAST */
+
+#toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--navy);
+  color:white;
+  padding:13px 20px;
+  border-radius:8px;
+  z-index:500;
+  display:none;
+  box-shadow:0 5px 20px #0002;
+}
+
+#toast.show {
+  display:block;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .sidebar {
+    transform:translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform:translateX(0);
+  }
+
+  .main {
+    margin-left:0;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+}
+
+@media(max-width:600px) {
+  .content {
+    padding:15px;
+  }
+
+  .topbar {
+    padding:12px;
+  }
+
+  .top-user span {
+    display:none;
+  }
+
+  .welcome {
+    padding:20px;
+  }
+
+  .welcome h1 {
+    font-size:21px;
+  }
+
+  .welcome-icon {
+    font-size:35px;
+  }
+
+  .stats {
+    gap:8px;
+  }
+
+  .stat {
+    padding:12px;
+  }
+
+  .stat h2 {
+    font-size:20px;
+  }
+
+  .subject-grid,
+  .group-grid,
+  .class-grid,
+  .profile-grid {
+    grid-template-columns:1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns:1fr;
+  }
+
+  .auth-card {
+    padding:22px;
+  }
+
+  .exam-controls {
+    flex-wrap:wrap;
+  }
+
+  #toast {
+    left:15px;
+    right:15px;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTRATION AND LOGIN -->
+
+<section id="authScreen">
+
+<div class="auth-card">
+
+<div class="brand">
+<h1>SAMIGOLD <span>EDUCATIONAL HUB</span></h1>
+<p>Learn. Practise. Grow. Succeed.</p>
+</div>
+
+<div id="loginBox">
+
+<h2>Welcome Back!</h2>
+<p>Login to continue your learning journey.</p>
+
+<form id="loginForm">
+
+<div class="field">
+<label>Email Address</label>
+<input id="loginEmail" type="email" required>
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="loginPassword" type="password" required>
+</div>
+
+<button class="primary full">Login to Account</button>
+
+</form>
+
+<div class="switch">
+Don't have an account?
+<button id="showRegister">Create Account</button>
+</div>
+
+</div>
+
+<div id="registerBox" class="hidden">
+
+<h2>Create Student Account</h2>
+<p>Join SAMIGOLD EDUCATIONAL HUB today.</p>
+
+<form id="registerForm">
+
+<div class="field">
+<label>Full Name</label>
+<input id="regName" required>
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input id="regEmail" type="email" required>
+</div>
+
+<div class="field">
+<label>Phone Number</label>
+<input id="regPhone" type="tel" required>
+</div>
+
+<div class="field">
+<label>School</label>
+<input id="regSchool" required>
+</div>
+
+<div class="field">
+<label>Class</label>
+<select id="regClass" required>
+<option value="">Select Class</option>
+<option>SS1</option>
+<option>SS2</option>
+<option>SS3</option>
+<option>Graduate</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="regPassword" type="password" minlength="6" required>
+</div>
+
+<div class="field">
+<label>Confirm Password</label>
+<input id="regConfirm" type="password" minlength="6" required>
+</div>
+
+<button class="primary full">Register Now</button>
+
+</form>
+
+<div class="switch">
+Already registered?
+<button id="showLogin">Login</button>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- MAIN APPLICATION -->
+
+<div id="app">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sidebar-brand">
+<h2>SAMIGOLD</h2>
+<p>EDUCATIONAL HUB</p>
+</div>
+
+<p class="nav-title">MAIN MENU</p>
+
+<button class="nav-link active" data-page="dashboard">🏠 Dashboard</button>
+<button class="nav-link" data-page="arena">🏆 Champions Arena</button>
+<button class="nav-link" data-page="learning">📚 Learning Centre</button>
+<button class="nav-link" data-page="classes">🎥 Live Classes</button>
+<button class="nav-link" data-page="reading">👥 Team Reading</button>
+
+<p class="nav-title">ACCOUNT</p>
+
+<button class="nav-link" data-page="profile">👤 My Profile</button>
+
+<button class="logout" id="logoutBtn">↪ Logout</button>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-btn" id="menuBtn">☰</button>
+<h2 id="pageTitle">Dashboard</h2>
+</div>
+
+<div class="top-user">
+<div class="avatar" id="topAvatar">S</div>
+<span id="topUserName">Student</span>
+</div>
+
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboardPage">
+
+<div class="welcome">
+<div>
+<h1>Welcome, <span id="welcomeName">Student</span>!</h1>
+<p>Welcome to your educational journey. Keep learning and growing.</p>
+</div>
+<div class="welcome-icon">🎓</div>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<p>Lessons Completed</p>
+<h2 id="completedLessons">0</h2>
+</div>
+
+<div class="stat">
+<p>Exams Completed</p>
+<h2 id="completedExams">0</h2>
+</div>
+
+<div class="stat">
+<p>Average Score</p>
+<h2 id="averageScore">0%</h2>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Explore Your Learning Platform</h2>
+
+<div class="feature-grid">
+
+<button class="feature" data-go="arena">
+<div class="icon">🏆</div>
+<h3>Champions Arena</h3>
+<p>Practise questions and take CBT examinations.</p>
+</button>
+
+<button class="feature" data-go="learning">
+<div class="icon">📚</div>
+<h3>Learning Centre</h3>
+<p>Study educational subjects and lessons.</p>
+</button>
+
+<button class="feature" data-go="classes">
+<div class="icon">🎥</div>
+<h3>Live Classes</h3>
+<p>Find educational video lessons.</p>
+</button>
+
+<button class="feature" data-go="reading">
+<div class="icon">👥</div>
+<h3>Team Reading</h3>
+<p>Explore guided group study plans.</p>
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<h2>Recent Activity</h2>
+<div id="recentActivity">No recent activity.</div>
+</div>
+
+</section>
+
+<!-- LEARNING CENTRE -->
+
+<section class="page" id="learningPage">
+
+<div class="card">
+<h2>Learning Centre</h2>
+<p>Choose a subject to begin learning.</p>
+</div>
+
+<div class="subject-grid" id="subjectGrid"></div>
+
+<div class="card hidden" id="lessonArea"></div>
+
+</section>
+
+<!-- CHAMPIONS ARENA -->
+
+<section class="page" id="arenaPage">
+
+<div class="card">
+<h2>🏆 Champions Arena</h2>
+<p>Test your knowledge and improve your examination performance.</p>
+</div>
+
+<div class="card" id="arenaSetup">
+
+<h2>Start Your Examination</h2>
+
+<div class="field">
+<label>Select Subject</label>
+<select id="cbtSubject">
+<option>Biology</option>
+<option>Chemistry</option>
+<option>Mathematics</option>
+<option>English</option>
+<option>Physics</option>
+</select>
+</div>
+
+<div class="field">
+<label>Number of Questions</label>
+<select id="cbtCount">
+<option value="5">5 Questions</option>
+<option value="10">10 Questions</option>
+</select>
+</div>
+
+<p>Examination duration: 10 minutes.</p>
+<br>
+
+<button class="primary" id="startExamBtn">Start Examination</button>
+
+</div>
+
+<div class="card hidden" id="cbtArea">
+
+<div class="exam-header">
+<strong id="questionNumber"></strong>
+<div class="timer" id="cbtTimer">10:00</div>
+</div>
+
+<h3 id="questionText"></h3>
+
+<div id="questionOptions"></div>
+
+<div class="exam-controls">
+<button class="secondary" id="previousQuestion">Previous</button>
+<button class="primary" id="nextQuestion">Next</button>
+</div>
+
+</div>
+
+<div class="card hidden result" id="cbtResult">
+
+<h2>Examination Completed!</h2>
+<h1 id="resultPercentage">0%</h1>
+<p>Score: <strong id="resultScore"></strong></p>
+<p id="resultMessage"></p>
+<br>
+<button class="primary" id="restartExam">Take Another Exam</button>
+
+</div>
+
+<div class="card">
+<h2>My Examination History</h2>
+<div id="examHistory">No examination records yet.</div>
+</div>
+
+</section>
+
+<!-- LIVE CLASSES -->
+
+<section class="page" id="classesPage">
+
+<div class="card">
+<h2>🎥 SAMIGOLD LIVE CLASSES</h2>
+<p>Access educational video lessons and improve your knowledge.</p>
+</div>
+
+<div class="class-grid">
+
+<div class="class-card">
+<div style="font-size:35px">🧬</div>
+<h3>Biology</h3>
+<p>Explore Biology tutorials.</p>
+<a class="primary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=biology+lessons+for+students">Watch Lessons</a>
+</div>
+
+<div class="class-card">
+<div style="font-size:35px">⚗️</div>
+<h3>Chemistry</h3>
+<p>Learn Chemistry topics.</p>
+<a class="primary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=chemistry+lessons+for+students">Watch Lessons</a>
+</div>
+
+<div class="class-card">
+<div style="font-size:35px">📐</div>
+<h3>Mathematics</h3>
+<p>Improve your calculations.</p>
+<a class="primary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=mathematics+lessons+for+students">Watch Lessons</a>
+</div>
+
+<div class="class-card">
+<div style="font-size:35px">📖</div>
+<h3>English</h3>
+<p>Improve your English skills.</p>
+<a class="primary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=english+language+lessons">Watch Lessons</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- TEAM READING -->
+
+<section class="page" id="readingPage">
+
+<div class="card">
+<h2>👥 Team Reading</h2>
+<p>Explore guided study groups and weekly reading plans.</p>
+</div>
+
+<div class="group-grid" id="groupGrid"></div>
+
+<div class="card hidden" id="groupDetails"></div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="page" id="profilePage">
+
+<div class="card">
+
+<div class="profile-header">
+<div class="profile-avatar" id="profileAvatar">S</div>
+<div>
+<h2 id="profileDisplayName">Student</h2>
+<p id="profileDisplayEmail"></p>
+</div>
+</div>
+
+<h2>My Account Information</h2>
+
+<form id="profileForm">
+
+<div class="profile-grid">
+
+<div class="field">
+<label>Full Name</label>
+<input id="profileName" required>
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input id="profileEmail" type="email" disabled>
+</div>
+
+<div class="field">
+<label>Phone Number</label>
+<input id="profilePhone">
+</div>
+
+<div class="field">
+<label>School</label>
+<input id="profileSchool">
+</div>
+
+<div class="field">
+<label>Class</label>
+<select id="profileClass">
+<option>SS1</option>
+<option>SS2</option>
+<option>SS3</option>
+<option>Graduate</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary">Save Profile Changes</button>
+
+</form>
+
+</div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+/* STORAGE */
+
+const KEY = {
+users:"samigold_users_v2",
+session:"samigold_session_v2",
+progress:"samigold_progress_v2",
+results:"samigold_results_v2",
+activities:"samigold_activities_v2"
+};
+
+const $ = id => document.getElementById(id);
+
+function read(key, fallback=[]) {
+try {
+return JSON.parse(localStorage.getItem(key)) ?? fallback;
+} catch {
+return fallback;
+}
+}
+
+function write(key,value) {
+localStorage.setItem(key,JSON.stringify(value));
+}
+
+let currentUser=null;
+let currentQuestions=[];
+let questionIndex=0;
+let answers={};
+let examTimer=null;
+let remaining=600;
+
+/* NOTIFICATIONS */
+
+function toast(message) {
+const el=$("toast");
+el.textContent=message;
+el.classList.add("show");
+
+setTimeout(()=>el.classList.remove("show"),3000);
+}
+
+function escapeHTML(value) {
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[c]);
+}
+
+/* ACTIVITY */
+
+function activity(message) {
+let data=read(KEY.activities);
+
+data.unshift({
+userId:currentUser.id,
+message,
+date:new Date().toLocaleString()
+});
+
+write(KEY.activities,data.slice(0,50));
+renderActivity();
+}
+
+function renderActivity() {
+const records=read(KEY.activities).filter(
+x=>x.userId===currentUser?.id
+);
+
+$("recentActivity").innerHTML=records.length
+? records.slice(0,6).map(x=>`
+<div class="activity-item">
+<strong>${escapeHTML(x.message)}</strong>
+<small>${escapeHTML(x.date)}</small>
+</div>`).join("")
+:"No recent activity.";
+}
+
+/* AUTHENTICATION */
+
+function showLogin() {
+$("loginBox").classList.remove("hidden");
+$("registerBox").classList.add("hidden");
+}
+
+function showRegister() {
+$("loginBox").classList.add("hidden");
+$("registerBox").classList.remove("hidden");
+}
+
+$("showRegister").onclick=showRegister;
+$("showLogin").onclick=showLogin;
+
+$("registerForm").onsubmit=e=>{
+e.preventDefault();
+
+const name=$("regName").value.trim();
+const email=$("regEmail").value.trim().toLowerCase();
+const phone=$("regPhone").value.trim();
+const school=$("regSchool").value.trim();
+const studentClass=$("regClass").value;
+const password=$("regPassword").value;
+const confirm=$("regConfirm").value;
+
+if(password.length<6) {
+return toast("Password must contain at least 6 characters.");
+}
+
+if(password!==confirm) {
+return toast("Passwords do not match.");
+}
+
+let users=read(KEY.users);
+
+if(users.some(u=>u.email===email)) {
+return toast("Email already registered. Please login.");
+}
+
+const user={
+id:Date.now().toString(),
+name,
+email,
+phone,
+school,
+studentClass,
+password,
+joined:new Date().toLocaleDateString()
+};
+
+users.push(user);
+write(KEY.users,users);
+
+currentUser=user;
+localStorage.setItem(KEY.session,user.id);
+
+activity("Account successfully created.");
+
+$("registerForm").reset();
+showApp();
+toast("Welcome to SAMIGOLD EDUCATIONAL HUB!");
+};
+
+$("loginForm").
